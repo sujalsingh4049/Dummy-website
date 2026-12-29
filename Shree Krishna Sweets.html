@@ -1,0 +1,304 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shree Krishna Sweets</title>
+<meta name="claude:search" content="Website for Shree Krishna Sweets, an Indian sweet shop. Visitors browse and search mithai and namkeen, open product details, build an enquiry basket and send it on WhatsApp. Maroon, saffron, gold and ivory design.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.4"></script>
+<style type="text/tailwindcss">@import "tailwindcss";
+@theme { --color-maroon:#6b0f2b; --color-saffron:#e8871e; --color-gold:#c59d3c; --color-cream:#f8edd5; --color-ivory:#fffcf4; --font-display:Marcellus,serif; --font-sans:Mukta,sans-serif; }
+html { scroll-behavior:smooth }
+body { @apply bg-ivory text-stone-800 pb-16 md:pb-0 }
+h1,h2,h3 { @apply font-display }
+h2 { @apply text-3xl text-maroon mb-6 }
+button { @apply cursor-pointer }
+.wrap { @apply max-w-6xl mx-auto px-5 py-14 }
+.grid3 { @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3 }
+.btn { @apply inline-block bg-saffron text-black font-semibold px-4 py-2 hover:brightness-110 }
+.btn-line { @apply inline-block border border-gold px-4 py-2 hover:bg-gold/20 }
+.field { @apply w-full border border-gold/60 bg-white text-stone-800 p-2 }
+.motif { background:radial-gradient(circle,#c59d3c55 2px,transparent 3px) 0 0/22px 22px,var(--color-maroon) }
+dialog { @apply m-auto w-[min(28rem,92vw)] max-h-[88vh] bg-ivory text-stone-800 backdrop:bg-black/60 }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+</style><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fffcf4;z-index:30}
+header{top:env(safe-area-inset-top,0px)!important}
+nav[aria-label="Quick links"]{padding-bottom:calc(.5rem + env(safe-area-inset-bottom,0px))!important}
+.fixed.rounded-full{margin-bottom:env(safe-area-inset-bottom,0px)}
+.fade{animation:fade .4s}@keyframes fade{from{opacity:0;transform:translateY(12px)}}</style></head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>const {useState,useRef,useEffect}=React
+const MotionConfig=({children})=>children
+const motion={main:({initial,animate,...r})=>React.createElement('main',{...r,className:'fade'})}
+const icon=d=>({size=24})=>React.createElement('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,'aria-hidden':true},React.createElement('path',{d}))
+const ArrowUp=icon('M12 19V5M5 12l7-7 7 7'),HomeIcon=icon('M3 11l9-8 9 8v10H3z'),LayoutGrid=icon('M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z'),MessageCircle=icon('M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4z'),Phone=icon('M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z'),ShoppingBag=icon('M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4')
+// PLACEHOLDERS: replace with real, confirmed details before launch.
+const biz = {
+    name: 'Shree Krishna Sweets', logo: '/favicon.svg', heroImage: '', // e.g. '/images/hero.jpg'
+    phone: '+910000000000', whatsapp: '910000000000', email: 'hello@example.com',
+    address: '[Placeholder] 12 Market Road, Your City 000000', mapQuery: 'India',
+    hours: 'Daily, 8 am – 10 pm (placeholder)',
+    social: { Instagram: '', Facebook: '' },
+    verified: false, // true once details are real: adds LocalBusiness data
+    colors: { maroon: '#6b0f2b', saffron: '#e8871e', gold: '#c59d3c', cream: '#f8edd5', ivory: '#fffcf4' },
+    banner: 'Planning a celebration? Ask about festive gift boxes.',
+    about: '[Add your shop’s history and traditional preparation methods.]',
+    quality: '[Describe your actual hygiene and quality practices.]',
+    values: [['Made to celebrate', 'Sweets and namkeen for every occasion.'], ['Easy ordering', 'Build a basket and send it on WhatsApp.'], ['Gifting and bulk', 'Tell us the date and quantity you need.']],
+    achievements: [], // true claims only
+    testimonials: [], // { name, text } from real customers only
+    festivals: [['Diwali', 'Gift hampers and dry fruit boxes'], ['Holi', 'Gujiya and festive treats'], ['Raksha Bandhan', 'Sweet boxes for siblings'], ['Weddings', 'Boxes in bulk'], ['Birthday & corporate', 'Gifts for parties and teams']],
+};
+
+const categories = ['All', 'Traditional', 'Bengali', 'Dry fruit', 'Milk', 'Namkeen', 'Snacks', 'Festival specials', 'Gift hampers'];
+// Prices are placeholders (₹). image: '/images/kaju-katli.jpg' (file goes in public/images)
+const p = (name, price, cats, desc, extra) => ({ name, price, cats, desc, unit: 'kg', image: '', ...extra });
+const products = [
+    p('Kaju Katli', 1000, ['Dry fruit', 'Traditional'], 'Smooth cashew diamonds.', { best: true }),
+    p('Motichoor Laddu', 520, ['Traditional', 'Festival specials'], 'Fine boondi pearls bound into soft laddus.', { best: true }),
+    p('Gulab Jamun', 460, ['Traditional', 'Milk'], 'Khoya dumplings in cardamom syrup.'),
+    p('Jalebi', 360, ['Traditional'], 'Crisp spirals soaked in warm syrup.'),
+    p('Soan Papdi', 440, ['Traditional', 'Festival specials'], 'Flaky, melt-in-the-mouth layers.'),
+    p('Rasgulla', 420, ['Bengali', 'Milk'], 'Light chenna balls in syrup.'),
+    p('Rasmalai', 600, ['Bengali', 'Milk'], 'Chenna discs in saffron milk.', { best: true }),
+    p('Sandesh', 640, ['Bengali', 'Milk'], 'Delicate sweetened chenna.'),
+    p('Peda', 540, ['Milk', 'Traditional'], 'Rich milk rounds with cardamom.'),
+    p('Namkeen Mixture', 320, ['Namkeen'], 'A crunchy, spiced savoury mix.'),
+    p('Mathri', 340, ['Snacks'], 'Flaky tea-time crackers.'),
+    p('Gujiya', 620, ['Festival specials'], 'Filled pastry, a Holi favourite.'),
+    p('Festive Gift Hamper', 1500, ['Gift hampers', 'Festival specials'], 'An assorted box for gifting.', { unit: 'box' }),
+];
+
+
+
+const wa = (t) => `https://wa.me/${biz.whatsapp}?text=${encodeURIComponent(t)}`;
+const Photo = ({ p }) => p.image
+    ? React.createElement("img", { src: p.image, alt: p.name, loading: "lazy", className: "aspect-4/3 w-full object-cover" })
+    : React.createElement("div", { "aria-hidden": "true", className: "motif aspect-4/3 grid place-items-center p-4 text-center font-display text-3xl text-cream" }, p.name);
+function Product({ p, add }) {
+    const box = useRef(null);
+    const [qty, setQty] = useState(1);
+    const [note, setNote] = useState('');
+    const link = wa(`Namaste! Enquiry: ${p.name}, ${qty} ${p.unit}. ${note}`);
+    return (React.createElement("article", { className: "flex flex-col overflow-hidden rounded-t-[4rem] border border-gold/50 bg-white transition hover:-translate-y-1 hover:shadow-xl" },
+        React.createElement(Photo, { p: p }),
+        React.createElement("div", { className: "flex grow flex-col gap-2 p-4" },
+            p.best && React.createElement("span", { className: "self-start bg-cream px-2 text-sm text-maroon" }, "Bestseller"),
+            React.createElement("h3", { className: "text-xl text-maroon" }, p.name),
+            React.createElement("p", { className: "grow" }, p.desc),
+            React.createElement("b", null,
+                "\u20B9",
+                p.price,
+                " / ",
+                p.unit),
+            React.createElement("div", { className: "flex gap-2" },
+                React.createElement("button", { className: "btn-line", onClick: () => box.current.showModal() }, "View Details"),
+                React.createElement("a", { className: "btn", href: link, target: "_blank", rel: "noreferrer" }, "WhatsApp"))),
+        React.createElement("dialog", { ref: box, "aria-label": p.name },
+            React.createElement(Photo, { p: p }),
+            React.createElement("div", { className: "space-y-3 p-5" },
+                React.createElement("h3", { className: "text-2xl text-maroon" }, p.name),
+                React.createElement("p", null,
+                    p.desc,
+                    " \u20B9",
+                    p.price,
+                    " / ",
+                    p.unit),
+                React.createElement("label", { className: "block" },
+                    "Quantity (",
+                    p.unit,
+                    ")",
+                    React.createElement("input", { className: "field", type: "number", min: "0.5", step: "0.5", value: qty, onChange: (e) => setQty(e.target.value) })),
+                React.createElement("label", { className: "block" },
+                    "Your question",
+                    React.createElement("textarea", { className: "field", value: note, onChange: (e) => setNote(e.target.value) })),
+                React.createElement("div", { className: "flex flex-wrap gap-2" },
+                    React.createElement("button", { className: "btn", onClick: () => { add(p.name, Number(qty) || 1); box.current.close(); } }, "Add to basket"),
+                    React.createElement("a", { className: "btn-line", href: link, target: "_blank", rel: "noreferrer" }, "Enquire on WhatsApp"),
+                    React.createElement("button", { className: "btn-line", onClick: () => box.current.close() }, "Close"))))));
+}
+
+
+function Enquiry({ title }) {
+    const send = (e) => {
+        e.preventDefault();
+        const lines = [...new FormData(e.target)].map(([k, v]) => `${k}: ${v}`);
+        window.open(wa([title, ...lines].join('\n')), '_blank', 'noopener');
+    };
+    return (React.createElement("form", { onSubmit: send, className: "max-w-xl space-y-3" },
+        React.createElement("h2", null, title),
+        ['Name', 'Phone', 'Occasion'].map((f) => React.createElement("label", { key: f, className: "block" },
+            f,
+            React.createElement("input", { className: "field", name: f, required: f !== 'Occasion' }))),
+        React.createElement("label", { className: "block" },
+            "Date needed",
+            React.createElement("input", { className: "field", type: "date", name: "Date" })),
+        React.createElement("label", { className: "block" },
+            "Sweets, quantity and message",
+            React.createElement("textarea", { className: "field", name: "Details", required: true })),
+        React.createElement("button", { className: "btn" }, "Send on WhatsApp")));
+}
+
+
+
+
+
+
+const Festivals = () => (React.createElement("section", { className: "wrap" },
+    React.createElement("h2", null, "Festival and celebration orders"),
+    React.createElement("div", { className: "grid3" }, biz.festivals.map(([n, t]) => React.createElement("a", { key: n, href: "#/orders", className: "border-l-4 border-saffron bg-cream p-5 hover:bg-gold/30" },
+        React.createElement("h3", { className: "text-xl text-maroon" }, n),
+        React.createElement("p", null, t))))));
+const Visit = () => (React.createElement("section", { className: "wrap" },
+    React.createElement("h2", null, "Visit us"),
+    React.createElement("p", null,
+        biz.address,
+        React.createElement("br", null),
+        biz.hours,
+        React.createElement("br", null),
+        React.createElement("a", { className: "underline", href: `tel:${biz.phone}` }, biz.phone),
+        " \u00B7 ",
+        React.createElement("a", { className: "underline", href: `mailto:${biz.email}` }, biz.email)),
+    React.createElement("div", { className: "motif my-4 grid h-48 place-items-center p-4 text-center text-cream" }, "The Google map appears here on your live site"),
+    React.createElement("a", { className: "btn", target: "_blank", rel: "noreferrer", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(biz.mapQuery)}` }, "Get Directions")));
+function Home({ add }) {
+    return (React.createElement(React.Fragment, null,
+        React.createElement("section", { className: "motif bg-cover text-center text-cream", style: biz.heroImage ? { background: `linear-gradient(#0008,#0008),url(${biz.heroImage}) center/cover` } : undefined },
+            React.createElement("div", { className: "wrap py-28!" },
+                React.createElement("h1", { className: "mx-auto max-w-3xl text-4xl md:text-6xl" }, "Celebrating Every Moment with Sweetness."),
+                React.createElement("div", { className: "mt-8 flex flex-wrap justify-center gap-3" },
+                    React.createElement("a", { className: "btn", href: "#/products" }, "Explore Sweets"),
+                    React.createElement("a", { className: "btn-line", href: wa('Namaste! I would like to order.'), target: "_blank", rel: "noreferrer" }, "Order on WhatsApp")))),
+        React.createElement("section", { className: "wrap" },
+            React.createElement("h2", null, "Customer favourites"),
+            React.createElement("div", { className: "grid3" }, products.filter((p) => p.best).map((p) => React.createElement(Product, { key: p.name, p: p, add: add })))),
+        React.createElement("section", { className: "wrap" },
+            React.createElement("h2", null, "Browse by category"),
+            React.createElement("div", { className: "flex flex-wrap gap-3" }, categories.slice(1).map((c) => React.createElement("a", { key: c, className: "btn-line", href: `#/products/${encodeURIComponent(c)}` }, c)))),
+        React.createElement("section", { className: "bg-maroon text-cream" },
+            React.createElement("div", { className: "wrap grid3" }, biz.values.map(([n, t]) => React.createElement("div", { key: n },
+                React.createElement("h3", { className: "text-2xl text-gold" }, n),
+                React.createElement("p", null, t))))),
+        React.createElement(Festivals, null),
+        biz.testimonials.length > 0 && React.createElement("section", { className: "wrap" },
+            React.createElement("h2", null, "From our customers"),
+            React.createElement("div", { className: "flex snap-x snap-mandatory gap-4 overflow-x-auto", tabIndex: "0" }, biz.testimonials.map((t) => React.createElement("blockquote", { key: t.name, className: "w-80 shrink-0 snap-start bg-cream p-5" },
+                t.text,
+                React.createElement("footer", null, t.name))))),
+        React.createElement(Visit, null)));
+}
+function Products({ add, initial }) {
+    const [cat, setCat] = useState(categories.includes(initial) ? initial : 'All');
+    const [q, setQ] = useState('');
+    const list = products.filter((p) => (cat === 'All' || p.cats.includes(cat)) && p.name.toLowerCase().includes(q.trim().toLowerCase()));
+    return (React.createElement("section", { className: "wrap" },
+        React.createElement("h2", null, "Our products"),
+        React.createElement("input", { className: "field max-w-md", type: "search", "aria-label": "Search products", placeholder: "Search sweets", value: q, onChange: (e) => setQ(e.target.value) }),
+        React.createElement("div", { className: "my-5 flex flex-wrap gap-2" }, categories.map((c) => React.createElement("button", { key: c, "aria-pressed": c === cat, className: c === cat ? 'btn' : 'btn-line', onClick: () => setCat(c) }, c))),
+        list.length ? React.createElement("div", { className: "grid3" }, list.map((p) => React.createElement(Product, { key: p.name, p: p, add: add }))) : React.createElement("p", null, "No match. Try another name or choose All.")));
+}
+const About = () => (React.createElement("section", { className: "wrap max-w-3xl! space-y-4" },
+    React.createElement("h2", null, "About us"),
+    React.createElement("p", null, biz.about),
+    React.createElement("h3", { className: "text-2xl" }, "Quality and hygiene"),
+    React.createElement("p", null, biz.quality),
+    React.createElement("ul", null, biz.achievements.map((a) => React.createElement("li", { key: a }, a)))));
+const Orders = () => React.createElement(React.Fragment, null,
+    React.createElement(Festivals, null),
+    React.createElement("div", { className: "wrap" },
+        React.createElement(Enquiry, { title: "Bulk order enquiry" })));
+const Contact = () => React.createElement(React.Fragment, null,
+    React.createElement(Visit, null),
+    React.createElement("div", { className: "wrap" },
+        React.createElement(Enquiry, { title: "Send an enquiry" })));
+
+
+
+
+
+
+
+
+const pages = { '': ['Home', Home], products: ['Products', Products], about: ['About', About], orders: ['Festival & Bulk', Orders], contact: ['Contact', Contact] };
+const load = () => { try {
+    return JSON.parse(localStorage.getItem('basket')) || {};
+}
+catch {
+    return {};
+} };
+function App() {
+    const [hash, setHash] = useState(location.hash);
+    const [basket, setBasket] = useState(load);
+    const panel = useRef(null);
+    const [, route = '', arg = ''] = hash.split('/');
+    const [title, Page] = pages[route] || pages[''];
+    useEffect(() => {
+        const on = () => { setHash(location.hash); scrollTo({ top: 0, behavior: 'instant' }); };
+        addEventListener('hashchange', on);
+        Object.entries(biz.colors).forEach(([k, v]) => document.documentElement.style.setProperty(`--color-${k}`, v));
+        if (biz.verified) {
+            const s = document.createElement('script');
+            s.type = 'application/ld+json';
+            s.text = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Bakery', name: biz.name, telephone: biz.phone, email: biz.email, address: biz.address });
+            document.head.append(s);
+        }
+        return () => removeEventListener('hashchange', on);
+    }, []);
+    useEffect(() => { document.title = `${title} | ${biz.name}`; }, [title]);
+    useEffect(() => { try {
+        localStorage.setItem('basket', JSON.stringify(basket));
+    }
+    catch { } }, [basket]);
+    const add = (name, n) => setBasket((b) => {
+        const next = { ...b, [name]: (b[name] || 0) + n };
+        if (next[name] <= 0)
+            delete next[name];
+        return next;
+    });
+    const items = products.filter((p) => basket[p.name]);
+    const message = ['Namaste! I would like to enquire about:', ...items.map((p) => `• ${p.name}: ${basket[p.name]} ${p.unit}`)].join('\n');
+    return (React.createElement(MotionConfig, { reducedMotion: "user" },
+        React.createElement("p", { className: "bg-saffron px-4 py-1 text-center text-black" }, biz.banner),
+        React.createElement("header", { className: "sticky top-0 z-20 border-b-4 border-double border-gold bg-maroon text-cream" },
+            React.createElement("div", { className: "mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3" },
+                React.createElement("a", { href: "#/", className: "mr-auto flex items-center gap-2 font-display text-xl" },
+                    React.createElement("img", { src: biz.logo, alt: "", className: "size-9" }),
+                    biz.name),
+                React.createElement("button", { className: "flex gap-1 md:order-last", onClick: () => panel.current.showModal() },
+                    React.createElement(ShoppingBag, null),
+                    "Basket (",
+                    items.length,
+                    ")"),
+                React.createElement("nav", { className: "flex w-full gap-4 overflow-x-auto md:w-auto" }, Object.entries(pages).map(([k, [n]]) => React.createElement("a", { key: k, href: `#/${k}`, "aria-current": k === route ? 'page' : undefined, className: "whitespace-nowrap aria-[current]:text-gold" }, n))))),
+        React.createElement(motion.main, { key: hash, initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 } },
+            React.createElement(Page, { add: add, initial: decodeURIComponent(arg) })),
+        React.createElement("footer", { className: "bg-maroon px-5 py-10 text-center text-cream" },
+            React.createElement("p", { className: "font-display text-2xl text-gold" }, biz.name),
+            React.createElement("p", null, biz.address),
+            Object.entries(biz.social).filter(([, u]) => u).map(([n, u]) => React.createElement("a", { key: n, href: u, className: "mx-2 underline" }, n))),
+        React.createElement("dialog", { ref: panel, "aria-label": "Enquiry basket" },
+            React.createElement("div", { className: "space-y-3 p-5" },
+                React.createElement("h2", null, "Your basket"),
+                !items.length && React.createElement("p", null, "Your basket is empty. Add sweets from View Details."),
+                items.map((p) => React.createElement("div", { key: p.name, className: "flex items-center gap-2" },
+                    React.createElement("span", { className: "grow" }, p.name),
+                    React.createElement("button", { className: "btn-line", "aria-label": `Less ${p.name}`, onClick: () => add(p.name, -0.5) }, "\u2212"),
+                    basket[p.name],
+                    " ",
+                    p.unit,
+                    React.createElement("button", { className: "btn-line", "aria-label": `More ${p.name}`, onClick: () => add(p.name, 0.5) }, "+"))),
+                items.length > 0 && React.createElement("a", { className: "btn", href: wa(message), target: "_blank", rel: "noreferrer" }, "Send enquiry on WhatsApp"),
+                React.createElement("button", { className: "btn-line ml-2", onClick: () => panel.current.close() }, "Close"))),
+        React.createElement("a", { "aria-label": "WhatsApp us", href: wa('Namaste!'), target: "_blank", rel: "noreferrer", className: "fixed right-4 bottom-20 z-10 rounded-full bg-green-600 p-4 text-white shadow-lg md:bottom-5" },
+            React.createElement(MessageCircle, null)),
+        React.createElement("button", { "aria-label": "Back to top", onClick: () => scrollTo({ top: 0, behavior: 'smooth' }), className: "fixed bottom-20 left-4 z-10 rounded-full bg-gold p-3 md:bottom-5" },
+            React.createElement(ArrowUp, null)),
+        React.createElement("nav", { "aria-label": "Quick links", className: "fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 bg-ivory py-2 text-center text-sm shadow-[0_-2px_8px_#0003] md:hidden" }, [['Home', '#/', HomeIcon], ['Products', '#/products', LayoutGrid], ['Call', `tel:${biz.phone}`, Phone], ['WhatsApp', wa('Namaste!'), MessageCircle]].map(([n, h, I]) => React.createElement("a", { key: n, href: h, className: "flex flex-col items-center text-maroon" },
+            React.createElement(I, { size: 20 }),
+            n)))));
+}
+
+biz.logo="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%236b0f2b%22%2F%3E%3Cpath%20d%3D%22M32%208l24%2024-24%2024L8%2032z%22%20fill%3D%22%23c59d3c%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22%23e8871e%22%2F%3E%3C%2Fsvg%3E%0A"
+
+document.addEventListener('click',e=>{const b=e.target.closest('form button');if(!b)return;e.preventDefault();if(b.form.reportValidity())b.form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))})
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App))</script></body></html>
